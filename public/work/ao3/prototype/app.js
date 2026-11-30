@@ -956,22 +956,25 @@ SCREENS.selfieIntro = (el)=>{
   el.innerHTML = `<div class="bg-lav"></div>${topnav(68)}
     <div class="hero z stg" style="margin-top:6px"><div class="h1" style="font-size:28px;line-height:34px">One quick selfie to<br>confirm it's you</div></div>
     <div class="selfie-ill z" aria-hidden="true">
-      <svg viewBox="0 0 260 260" width="260" height="260">
+      <svg viewBox="270 330 655 700" width="260" height="278">
         <defs>
-          <linearGradient id="si-ring" x1="0" y1="0" x2="1" y2="1" gradientTransform="rotate(-130 .5 .5)"><stop offset="0" stop-color="#542087"/><stop offset=".45" stop-color="#975bd4"/><stop offset="1" stop-color="#975bd4" stop-opacity="0"/></linearGradient>
-          <linearGradient id="si-head" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfaff"/><stop offset="1" stop-color="#dcd6e6"/></linearGradient>
-          <linearGradient id="si-neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfc8db"/><stop offset="1" stop-color="#e6e1ee"/></linearGradient>
-          <linearGradient id="si-body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3bc4"/><stop offset="1" stop-color="#542087"/></linearGradient>
-          <clipPath id="si-clip"><circle cx="130" cy="130" r="100"/></clipPath>
+          <linearGradient id="si-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b61d1" stop-opacity="0"/><stop offset=".85" stop-color="#7b61d1" stop-opacity=".12"/><stop offset="1" stop-color="#7b61d1" stop-opacity=".38"/></linearGradient>
+          <clipPath id="si-frame"><rect x="316" y="356" width="564" height="554" rx="34"/></clipPath>
         </defs>
-        <circle class="si-ring" cx="130" cy="130" r="118" fill="none" stroke="url(#si-ring)" stroke-width="7" stroke-linecap="round" stroke-dasharray="560 742" transform="rotate(130 130 130)"/>
-        <circle cx="130" cy="130" r="100" fill="#f5effb"/>
-        <g clip-path="url(#si-clip)">
-          <path d="M38 236c8-30 34-46 66-50h52c32 4 58 20 66 50v30H38Z" fill="url(#si-body)"/>
-          <path d="M100 186h60c-4 16-16 26-30 26s-26-10-30-26Z" fill="#fff"/>
-          <path d="M112 150h36v38c-5 6-11 9-18 9s-13-3-18-9Z" fill="url(#si-neck)"/>
-          <ellipse cx="91" cy="118" rx="7" ry="13" fill="#e2dceb"/><ellipse cx="169" cy="118" rx="7" ry="13" fill="#e2dceb"/>
-          <path d="M130 52c-24 0-40 18-40 46v20c0 30 18 52 40 52s40-22 40-52V98c0-28-16-46-40-46Z" fill="url(#si-head)"/>
+        <circle class="si-halo" cx="597" cy="632" r="254" fill="#f4f1fc"/>
+        <g class="si-bust">
+          <path d="M356 1000c10-60 70-100 168-122h146c98 22 158 62 168 122v4c0 6-4 10-10 10H366c-6 0-10-4-10-10Z" fill="#e5e0f4"/>
+          <path d="M530 786h134v84c-18 18-42 28-67 28s-49-10-67-28Z" fill="#d8d1ee"/>
+          <ellipse cx="486" cy="690" rx="30" ry="42" fill="#dcd6ef"/><ellipse cx="709" cy="690" rx="30" ry="42" fill="#dcd6ef"/>
+          <path d="M598 566c-62 0-112 34-112 122 0 80 50 140 112 140s112-60 112-140c0-88-50-122-112-122Z" fill="#ece8f8"/>
+          <path d="M487 668C470 630 452 600 458 565c4-37 22-57 54-63 18-32 53-49 93-49 45 0 75 22 90 45 30 7 50 27 47 54-2 16-7 23-9 33-3 35-11 60-21 83l-20-76c-52 8-112-2-152-24-25 7-42 32-53 100Z" fill="#8c84b9"/>
+        </g>
+        <g clip-path="url(#si-frame)"><rect class="si-scan" x="316" y="250" width="564" height="110" fill="url(#si-scan)"/></g>
+        <g class="si-corners" fill="none" stroke="#7b61d1" stroke-width="16" stroke-linecap="round">
+          <path class="c1" d="M308 460v-70a42 42 0 0 1 42-42h68"/>
+          <path class="c2" d="M778 348h68a42 42 0 0 1 42 42v70"/>
+          <path class="c3" d="M308 808v68a42 42 0 0 0 42 42h68"/>
+          <path class="c4" d="M778 918h68a42 42 0 0 0 42-42v-68"/>
         </g>
       </svg>
     </div>
