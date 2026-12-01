@@ -8,39 +8,46 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Geist+Mono:wght@500&family=VT323&family=Noto+Serif+Devanagari:wght@500&family=Barlow+Condensed:wght@500&family=Plus+Jakarta+Sans:wght@500&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="stage">
   <aside class="panel" id="panel">
     <div class="panel-head">
-      <div class="eyebrow">Interactive prototype</div>
+      <p class="plabel">Interactive prototype</p>
       <h1>Account Opening 3.0</h1>
-      <p class="lede">Sign up to first trade in one guided flow. Use the switches to make an auto-fetch fail and see the manual fallback.</p>
+      <p class="lede">Sign up to first trade in one guided flow. Pick a path to see what happens when something isn’t found.</p>
     </div>
 
-    <div class="panel-block">
-      <div class="block-title">Scenario</div>
-      <label class="switch-row"><span><b>PAN auto-fetch</b><i>Linked PAN found from mobile number</i></span><input type="checkbox" data-scn="panAuto" checked><em></em></label>
-      <label class="switch-row"><span><b>Bank auto-fetch</b><i>Primary bank account found from PAN</i></span><input type="checkbox" data-scn="bankAuto" checked><em></em></label>
-      <label class="switch-row"><span><b>Address auto-fetch</b><i>KYC address found in records</i></span><input type="checkbox" data-scn="personalAuto" checked><em></em></label>
-      <label class="switch-row"><span><b>₹1 bank check fails</b><i>Manual bank entry falls back to uploading proof</i></span><input type="checkbox" data-scn="pennyFail"><em></em></label>
-      <div class="presets">
-        <button data-preset="happy" class="chip on">Happy path</button>
-        <button data-preset="manual">All manual</button>
-        <button data-preset="pan">PAN only</button>
-        <button data-preset="bank">Bank only</button>
+    <div>
+      <p class="plabel">Choose a path</p>
+      <ul class="paths">
+        <li><button data-preset="happy" class="on"><i></i><span><b>Happy path</b><small>Everything is fetched. You only confirm.</small></span></button></li>
+        <li><button data-preset="pan"><i></i><span><b>PAN not found</b><small>PAN is typed in by hand, the rest is fetched.</small></span></button></li>
+        <li><button data-preset="bank"><i></i><span><b>Bank not found</b><small>Bank is added by hand, the rest is fetched.</small></span></button></li>
+        <li><button data-preset="manual"><i></i><span><b>Nothing found</b><small>Every manual fallback, one after another.</small></span></button></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="plabel">Or set each check</p>
+      <div class="checks">
+        <label class="switch-row"><span><b>PAN auto-fetch</b><i>Linked PAN found from mobile number</i></span><input type="checkbox" data-scn="panAuto" checked><em></em></label>
+        <label class="switch-row"><span><b>Bank auto-fetch</b><i>Primary bank account found from PAN</i></span><input type="checkbox" data-scn="bankAuto" checked><em></em></label>
+        <label class="switch-row"><span><b>Address auto-fetch</b><i>KYC address found in records</i></span><input type="checkbox" data-scn="personalAuto" checked><em></em></label>
+        <label class="switch-row"><span><b>₹1 bank check fails</b><i>Manual bank entry falls back to uploading proof</i></span><input type="checkbox" data-scn="pennyFail"><em></em></label>
       </div>
     </div>
 
-    <div class="panel-block">
-      <div class="block-title">Jump to</div>
+    <div>
+      <p class="plabel">Jump to a step</p>
       <div class="jumps" id="jumps"></div>
     </div>
 
     <div class="panel-foot">
-      <button class="restart" id="restart"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Restart</button>
-      <span class="hint">Tip: you can type on your keyboard too</span>
+      <button class="restart" id="restart">↺ Start again</button>
+      <span class="hint">You can type on your keyboard too</span>
     </div>
   </aside>
 

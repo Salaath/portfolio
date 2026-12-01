@@ -7,7 +7,7 @@ const A = 'assets/';
 
 /* ---------------- state ---------------- */
 const DEF_BANK = { name:'AXIS BANK', short:'Axis Bank', acct:'8763 2736 9873 0329', holder:'NIDHI PATEL', ifsc:'UTI00000085', branch:'Borivali West', color:'#95144C', logo:'axis' };
-const DEF_PERSONAL = { gender:'Female', marital:'Unmarried', income:'> 5 lakhs', occupation:'Salaried', addr:'201, Vasundhara Nivas , Shanthi Colony, Anna Nagar West, Chennai, Tamil Nadu, 600040' };
+const DEF_PERSONAL = { gender:'Female', marital:'Unmarried', income:'5 – 10 lakhs', occupation:'Salaried', addr:'201, Vasundhara Nivas , Shanthi Colony, Anna Nagar West, Chennai, Tamil Nadu, 600040' };
 const S = {
   scn:{ panAuto:true, bankAuto:true, personalAuto:true, pennyFail:false },
   d:{}, stage:0, maxStage:0
@@ -859,36 +859,42 @@ SCREENS.bankProof = (el)=>{
   });
 };
 
-/* ---------- MANUAL: personal details (one question per screen) ---------- */
+/* ---------- MANUAL: personal details (three questions on one screen, then the address) ---------- */
 const PQ = [
-  { k:'occupation', q:'What do you do?', sub:'Your occupation', opts:['Salaried','Self-employed','Business','Student','Retired','Homemaker'] },
-  { k:'income', q:'Your annual income', sub:'This helps us set the right trading limits', opts:['< 1 lakh','1 – 5 lakhs','> 5 lakhs','10 – 25 lakhs','> 25 lakhs'] },
-  { k:'marital', q:'Marital status', sub:'Required by SEBI for KYC', opts:['Unmarried','Married','Other'] },
-  { k:'addr', q:'Where do you live?', sub:'Your correspondence address', addr:true },
+  { k:'occupation', q:'What do you do?', opts:['Salaried','Self-employed','Business','Student','Retired','Homemaker'] },
+  { k:'income', q:'What is your annual income?', opts:['< 1 lakh','1 – 5 lakhs','5 – 10 lakhs','10 – 25 lakhs','> 25 lakhs'] },
+  { k:'marital', q:'What is your marital status?', opts:['Unmarried','Married','Other'] },
 ];
 SCREENS.pq = (el, p)=>{
-  const i = p.i||0, Q = PQ[i];
+  const i = p.i||0;
   S.d.pdraft = S.d.pdraft || { gender:'Female' };
-  const pct = 18 + i*4;
-  el.innerHTML = `<div class="bg-lav"></div>${topnav(pct)}
-    <div class="z pq-count">${i+1} of ${PQ.length}</div>
-    <div class="hero z stg" style="margin-top:4px"><div class="h1" style="font-size:28px">${Q.q}</div><div class="sub">${Q.sub}</div></div>
-    ${Q.addr ? `<div class="mform z stg" style="margin-top:26px">
+  const dr = S.d.pdraft;
+  if(i===0){
+    el.innerHTML = `<div class="bg-lav"></div>${topnav(18)}
+      <div class="hero z stg" style="margin-top:6px"><div class="h1" style="font-size:28px">A bit about you</div><div class="sub">Required by SEBI for your KYC</div></div>
+      <div class="z stg" style="padding:40px 16px 0">${PQ.map((Q,n)=>`
+        <div class="qh"${n?' style="margin-top:40px"':''}>${Q.q}</div>
+        <div class="chips" data-k="${Q.k}">${Q.opts.map(o=>`<button class="chip-o ${dr[Q.k]===o?'on':''}" data-v="${o}">${o}</button>`).join('')}</div>`).join('')}
+      </div>${cta('Continue',{disabled:true})}`;
+    wireNav(el, ()=>go('review','pop',{stage:2}));
+    const upd = ()=>setCta(el, PQ.every(Q=>!!dr[Q.k]));
+    $$('.chips[data-k]', el).forEach(g=>$$('.chip-o', g).forEach(b=>b.addEventListener('click', ()=>{
+      $$('.chip-o', g).forEach(x=>x.classList.remove('on')); b.classList.add('on');
+      dr[g.dataset.k] = b.dataset.v; upd();
+    })));
+    upd();
+    $('#cta', el).addEventListener('click', ()=>go('pq','push',{i:1}));
+    return;
+  }
+  el.innerHTML = `<div class="bg-lav"></div>${topnav(22)}
+    <div class="hero z stg pq-h" style="margin-top:6px"><div class="h1" style="font-size:28px">Where do you live?</div><div class="sub">Your correspondence address</div></div>
+    <div class="mform z stg pq-f" style="margin-top:26px">
         <div class="float"><div class="field" id="pinf"><div class="fi" id="pin"></div><span class="suffix" id="pinsfx"></span></div><span class="fl">Pincode</span></div>
         <div class="row2" id="cityRow" style="opacity:.4"><div class="ro"><small>City</small><b id="city">—</b></div><div class="ro"><small>State</small><b id="state">—</b></div></div>
         <div class="float"><div class="field" id="l1f"><div class="fi" id="l1"></div></div><span class="fl">Flat, house no., building</span></div>
         <div class="float"><div class="field" id="l2f"><div class="fi" id="l2"></div></div><span class="fl">Area, street</span></div>
-      </div>${cta('Save address',{disabled:true})}`
-    : `<div class="z opts stg" style="margin-top:28px">${Q.opts.map(o=>`<button class="opt-row ${S.d.pdraft[Q.k]===o?'on':''}" data-v="${o}"><span>${o}</span><i class="radio"></i></button>`).join('')}</div>`}`;
-  wireNav(el, ()=>{ if(i===0) go('review','pop',{stage:2}); else go('pq','pop',{i:i-1}); });
-  if(!Q.addr){
-    $$('.opt-row', el).forEach(b=>b.addEventListener('click', ()=>{
-      $$('.opt-row',el).forEach(x=>x.classList.remove('on')); b.classList.add('on');
-      S.d.pdraft[Q.k] = b.dataset.v;
-      later(()=>go('pq','push',{i:i+1}), 380);      // tap auto-advances
-    }));
-    return;
-  }
+      </div>${cta('Save address',{disabled:true})}`;
+  wireNav(el, ()=>go('pq','pop',{i:0}));
   const PINS = { '600040':['Chennai','Tamil Nadu'], '400053':['Mumbai','Maharashtra'], '560034':['Bengaluru','Karnataka'], '110031':['Delhi','Delhi'] };
   let place = null;
   const check = ()=>setCta(el, !!place && l1.value.length>2 && l2.value.length>2);
@@ -902,7 +908,7 @@ SCREENS.pq = (el, p)=>{
   $('#cta', el).addEventListener('click', ()=>{
     if(FI.active) FI.blur();
     const dr = S.d.pdraft;
-    S.d.personal = { gender:dr.gender, marital:dr.marital||'Unmarried', income:dr.income||'> 5 lakhs', occupation:dr.occupation||'Salaried', addr:`${l1.value}, ${l2.value}, ${place[0]}, ${place[1]}, ${pin.value}` };
+    S.d.personal = { gender:dr.gender, marital:dr.marital||'Unmarried', income:dr.income||'1 – 5 lakhs', occupation:dr.occupation||'Salaried', addr:`${l1.value}, ${l2.value}, ${place[0]}, ${place[1]}, ${pin.value}` };
     $('#cta',el).classList.add('loading');
     later(()=>go('review','dissolve',{stage:2, justAdded:'Personal details saved'}), 600);
   });
@@ -1234,8 +1240,8 @@ SCREENS.home = (el)=>{
    ===================================================================== */
 const JUMPS = [
   ['welcome','Welcome'],['phone','Mobile'],['otp','OTP'],['email','Email'],['review','Review cards'],
-  ['panManual','PAN · manual'],['bankVerify','Bank · UPI'],['bankManual','Bank · manual'],['pq','Address · manual'],
-  ['signature','Signature'],['selfieIntro','Selfie'],['questions','Questions'],['esign','eSign'],['segments','F&O activation'],['aaOtp','Bank link (AA)'],['waiting','Status'],['stocks','Stocks'],['home','Home']
+  ['panManual','PAN · manual'],['bankVerify','Bank · UPI'],['bankManual','Bank · manual'],['pq','Details · manual'],
+  ['signature','Signature'],['selfieIntro','Selfie'],['questions','Questions'],['esign','eSign'],['segments','F&O activation'],['aaOtp','Bank link (AA)'],['waiting','Status'],['stocks','Watchlist'],['home','Home']
 ];
 const jumpsEl = $('#jumps');
 jumpsEl.innerHTML = JUMPS.map(([id,l])=>`<button data-j="${id}">${l}</button>`).join('');
