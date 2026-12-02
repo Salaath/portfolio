@@ -511,7 +511,8 @@ SCREENS.review = (el, p)=>{
       runFetch(el, ()=>{
         el.classList.remove('fetching');
         $('.rv-head',el).style.transition='opacity .6s ease'; $('.rv-head',el).style.opacity=1;
-        cards.forEach((c,i)=>{ setTimeout(()=>{ c.style.transition=''; c.style.opacity=1; layout(0); }, 120+i*90); });
+        const land = p.land||0; if(land){ S.stage = land; S.maxStage = Math.max(S.maxStage, land); }
+        cards.forEach((c,i)=>{ setTimeout(()=>{ c.style.transition=''; c.style.opacity=1; layout(land); }, 120+i*90); });
         setTimeout(()=>{ const pc=$('.pan',el); pc && pc.insertAdjacentHTML('beforeend','<div class="sheen"></div>'); }, 700);
       });
     } else {
@@ -1271,7 +1272,12 @@ $$('[data-preset]').forEach(b=>b.addEventListener('click', ()=>{
   const p = b.dataset.preset;
   S.scn = { ...{ happy:{panAuto:true,bankAuto:true,personalAuto:true}, manual:{panAuto:false,bankAuto:false,personalAuto:false}, pan:{panAuto:false,bankAuto:true,personalAuto:true}, bank:{panAuto:true,bankAuto:false,personalAuto:true} }[p], pennyFail:S.scn.pennyFail };
   $$('[data-preset]').forEach(x=>x.classList.toggle('on', x===b)); syncSwitches();
-  restart();
+  // a fallback path opens where it splits off, not on the welcome screen:
+  // PAN not found (and Nothing found) → manual PAN entry; Bank not found → the fetch, landing on the empty bank card
+  if(p==='happy') return restart();
+  resetData();
+  if(p==='pan' || p==='manual') return go('panManual','dissolve');
+  go('review','dissolve',{intro:'fetch', land:1});
 }));
 function restart(){ resetData(); go('welcome','dissolve'); }
 $('#restart').addEventListener('click', restart);

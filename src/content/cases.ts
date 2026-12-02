@@ -58,7 +58,7 @@ export const cases: CaseStudy[] = [
     coverInk: "dark",
     year: "2026",
     role: "Lead product designer",
-    team: "Salaath Shaikh (Lead Product Designer), Sathvik (Product Designer), Sydney (Product Manager), Engineering (Cross-functional team)",
+    team: "Salaath Shaikh (Lead Product Designer), Sydney (Product Manager), Engineering (Cross-functional team)",
     tags: ["Onboarding", "KYC", "Activation"],
     cover: ["#3b2bb8", "#8f7bff"],
     metrics: [
@@ -79,7 +79,7 @@ export const cases: CaseStudy[] = [
     tagline: "Turning a maze of portals, eight-step wizards and captchas into a few guided taps inside Upstox.",
     year: "2025",
     role: "Lead product designer",
-    team: "Gitika (detail pages, withdrawal), Kritima (UI review)",
+    team: "Kritima (UI review)",
     tags: ["Retirement", "0 → 1", "Tax saving"],
     cover: ["#ff6b2c", "#ffb36b"],
     metrics: [
