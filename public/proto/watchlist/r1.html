@@ -1,51 +1,55 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>body{margin:0}</style></head><body>
-<title>New Watchlist Prototype</title>
+<title>Release 1 Watchlist Prototype</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@500&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap">
 <style>
-/* Layout: a phone running the 2026 watchlist on a quiet stage, a task rail beside it that counts taps */
+/* Layout: the phone on a quiet stage, a task rail beside it that counts taps. The rail follows the case study pages: Satoshi, Geist Mono labels, hairline rows, no cards */
 :root {
-  --bg: #F3F0F8; --panel: #FFFFFF; --ink: #1A0F2E; --muted: #5E5674; --line: #E2DCEC;
-  --accent: #542087; --accent-soft: #EFE7FA; --good: #0E7A43; --bezel: #17121F;
-  --f-display: 'Space Grotesk', 'Inter', Arial, sans-serif; --f-body: 'Inter', Arial, sans-serif;
-  /* the app itself keeps the Figma colours in both page themes */
+  --bg: #F4F3EF; --panel: transparent; --ink: #0E0E0E; --muted: #66655F; --line: rgba(14,14,14,0.1);
+  --accent: #0E0E0E; --accent-soft: transparent; --good: #0E0E0E; --bezel: #17121F;
+  --f-display: 'Satoshi', 'Inter', system-ui, sans-serif; --f-body: 'Satoshi', 'Inter', system-ui, sans-serif; --f-mono: 'Geist Mono', ui-monospace, monospace;
   --a-brand: #542087; --a-brand2: #7B45B8; --a-ink: #1F1F1F; --a-sub: #6F6F6F; --a-line: #EDEDED; --a-up: #12804A; --a-down: #D93A2B;
   --a-buy: #0B6B45; --a-sell: #A3221A; --a-chip: #DADADA; --a-soft: #F4F0FA;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --bg: #120C1C; --panel: #1D1529; --ink: #F2EEF8; --muted: #B3A9C6; --line: #33284A; --accent: #C9B6EC; --accent-soft: #2B2140; --good: #4CC38A; --bezel: #000000; color-scheme: dark } }
-:root[data-theme="dark"] { --bg: #120C1C; --panel: #1D1529; --ink: #F2EEF8; --muted: #B3A9C6; --line: #33284A; --accent: #C9B6EC; --accent-soft: #2B2140; --good: #4CC38A; --bezel: #000000; color-scheme: dark }
+  --bg: #08080A; --ink: #F2F1ED; --muted: #8E8D89; --line: rgba(242,241,237,0.1); --accent: #F2F1ED; --good: #F2F1ED; --bezel: #000000; --ring: rgba(242,241,237,0.14); color-scheme: dark } }
+:root[data-theme="dark"] { --bg: #08080A; --ink: #F2F1ED; --muted: #8E8D89; --line: rgba(242,241,237,0.1); --accent: #F2F1ED; --good: #F2F1ED; --bezel: #000000; --ring: rgba(242,241,237,0.14); color-scheme: dark }
 html, body { height: 100%; }
 body { background: var(--bg); color: var(--ink); font-family: var(--f-body); }
-.wrap { display: flex; gap: 40px; align-items: flex-start; justify-content: center; padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1200px; margin: 0 auto; }
-.stage { flex: none; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.wrap { display: flex; gap: 72px; align-items: flex-start; justify-content: center; min-height: 100%; box-sizing: border-box; padding-block: 24px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); max-width: 1200px; margin: 0 auto; }
+.stage { flex: none; position: sticky; top: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .phone-box { position: relative; }
-.phone { box-sizing: border-box; position: absolute; top: 0; left: 0; width: 384px; height: 824px; transform-origin: 0 0; background: var(--bezel); border-radius: 46px; padding: 12px; box-shadow: 0 30px 60px rgba(26,15,46,0.25); }
-.rail { flex: 1; min-width: 0; max-width: 520px; display: flex; flex-direction: column; gap: 20px; }
-.eyebrow { font: 600 12px var(--f-body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
-h1 { font: 600 34px/1.1 var(--f-display); margin: 6px 0 0; text-wrap: balance; }
-.lede { color: var(--muted); font-size: 15px; line-height: 1.55; margin: 0; }
-.meter { display: flex; gap: 12px; }
-.meter div { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
-.meter b { display: block; font: 600 28px var(--f-display); font-variant-numeric: tabular-nums; }
-.meter span { font-size: 13px; color: var(--muted); }
-.tasks { display: flex; flex-direction: column; gap: 8px; list-style: none; padding: 0; margin: 0; }
-.task { width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; cursor: pointer; font: inherit; color: inherit; }
-.task:hover { border-color: var(--accent); }
-.task:focus-visible, .rbtn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.task.active { border-color: var(--accent); background: var(--accent-soft); }
-.t-title { font-weight: 600; font-size: 15px; }
-.t-how { grid-column: 1 / 2; color: var(--muted); font-size: 13.5px; line-height: 1.45; }
-.t-cost { grid-row: 1 / 3; grid-column: 2; align-self: center; font: 600 13px var(--f-body); color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 4px 10px; white-space: nowrap; }
-.task.done .t-cost { color: var(--good); }
-.t-new { font-size: 11px; font-weight: 600; color: var(--accent); margin-left: 6px; letter-spacing: 0.04em; text-transform: uppercase; }
-.rbtn { font: 500 14px var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; }
-.other { font-size: 14px; color: var(--muted); }
-.other a { color: var(--accent); font-weight: 600; }
-.foot { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
-@media (max-width: 860px) { .wrap { flex-direction: column; align-items: center; } .rail { max-width: 100%; width: 100%; } }
+.phone { box-sizing: border-box; position: absolute; top: 0; left: 0; width: 384px; height: 824px; transform-origin: 0 0; background: var(--bezel); border-radius: 46px; padding: 12px; box-shadow: 0 0 0 1px var(--ring, transparent), 0 30px 60px rgba(14,14,14,0.18); }
+.rail { flex: 1; min-width: 0; max-width: 460px; display: flex; flex-direction: column; gap: 28px; }
+.eyebrow { font: 500 12px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 400 34px/1.1 var(--f-display); letter-spacing: -0.02em; margin: 12px 0 0; text-wrap: balance; }
+.lede { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0; }
+.meter { display: flex; gap: 32px; border-top: 1px solid var(--line); padding-top: 16px; }
+.meter div { flex: 1; }
+.meter b { display: block; font: 400 30px/1.1 var(--f-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.meter span { display: block; margin-top: 6px; font: 500 12px var(--f-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.tasks { display: flex; flex-direction: column; list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--line); }
+.tasks > * { border-top: 1px solid var(--line); }
+.task { position: relative; width: 100%; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; background: none; border: 0; border-radius: 0; padding: 14px 0 14px 22px; cursor: pointer; font: inherit; color: inherit; }
+.task::before { content: ""; position: absolute; left: 0; top: 21px; width: 10px; height: 10px; box-sizing: border-box; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 30%, transparent); transition: background .2s, border-color .2s; }
+.task:hover::before { border-color: var(--ink); }
+.task.active::before, .task.done::before { background: var(--ink); border-color: var(--ink); }
+.task:focus-visible, .rbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.t-title { font-weight: 500; font-size: 16px; color: color-mix(in srgb, var(--ink) 75%, transparent); transition: color .2s; }
+.task:hover .t-title, .task.active .t-title { color: var(--ink); }
+.t-how { grid-column: 1 / 2; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.t-cost { grid-row: 1 / 3; grid-column: 2; align-self: center; font: 500 11px var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+.task.active .t-cost, .task.done .t-cost { color: var(--ink); }
+.t-new { font: 500 10px var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-left: 8px; padding: 2px 6px; border: 1px solid var(--line); border-radius: 4px; vertical-align: 2px; }
+.rbtn { font: 400 14px var(--f-body); color: var(--ink); background: transparent; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); border-radius: 99px; padding: 8px 16px; cursor: pointer; transition: background .2s, color .2s; }
+.rbtn:hover { background: var(--ink); color: var(--bg); }
+.other { font-size: 14px; color: var(--muted); margin: 0; }
+.other a { color: var(--ink); font-weight: 400; text-underline-offset: 4px; }
+.foot { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
+@media (max-width: 860px) { .stage { position: static; } .wrap { flex-direction: column; align-items: center; gap: 40px; } .rail { max-width: 100%; width: 100%; } }
 
 /* ---------- the app ---------- */
 .scr { position: relative; width: 360px; height: 800px; overflow: hidden; border-radius: 34px; background: #fff; color: var(--a-ink); font: 400 14px/1.3 'Inter', Arial, sans-serif; font-variant-numeric: tabular-nums; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
@@ -480,10 +484,10 @@ html.embed .scr { border-radius: 0; }
   </div>
   <aside class="rail">
     <div>
-      <div class="eyebrow">After · the 2026 watchlist</div>
-      <h1>Every list, every chart, one tap away</h1>
+      <div class="eyebrow">Release 1 · Lists</div>
+      <h1>Every list one tap apart</h1>
     </div>
-    <p class="lede">The revamped watchlist, built from the 2026 Figma designs: list chips, 64 ready-made lists, Options and Commodity tabs, Table view with trading-style presets, Chart mode for the whole list, baskets from a list and swipe to trade. Pick a task and count the taps.</p>
+    <p class="lede">Release 1 as it shipped in June 2026: list chips under the Watchlist and Options tabs, ready-made lists to follow and a floating bar for Sort, Add list and More. Pick a task and count the taps.</p>
     <div class="meter"><div><b id="tapCount">0</b><span>taps this task</span></div><div><b id="doneCount">0 of 9</b><span>tasks done</span></div></div>
     <ul class="tasks" id="tasks"></ul>
     <p class="other">Compare with the <a href="old.html">old watchlist prototype</a>.</p>
@@ -728,7 +732,7 @@ const cur = () => L(S.current) || S.lists[0];
 const top = () => S.stack[S.stack.length - 1];
 
 /* ---------------- task rail ---------------- */
-const TASKS = [
+const TASKS_ALL = [
   { id: 'switch', title: 'Switch to another list', how: 'Tap a list chip under the tabs.', ev: 'switch' },
   { id: 'follow', title: 'Follow a ready-made list', how: 'Add list, pick a list such as Long buildup, then Follow.', ev: 'follow' },
   { id: 'create', title: 'Create a new list', how: 'Add list, Create, type a name, then Create list.', ev: 'create' },
@@ -738,6 +742,8 @@ const TASKS = [
   { id: 'manage', title: 'Rename or reorder your lists', how: 'Long-press a chip (or ⋮, Manage all watchlists), edit, then Save.', ev: 'manage' },
   { id: 'table', title: 'Read the list your way', how: 'Tap the Analyze icon, open Table view, pick Performance or Fundamentals.', ev: 'table', isNew: true },
 ];
+// Release 1 had no Analyze button, so no Chart mode or Table view tasks
+const TASKS = TASKS_ALL.filter((t) => t.id !== 'chart' && t.id !== 'table');
 let activeTask = null, taps = 0; const done = {};
 function drawTasks() {
   const ul = document.getElementById('tasks'); ul.replaceChildren();
