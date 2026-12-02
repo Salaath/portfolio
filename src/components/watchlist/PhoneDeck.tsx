@@ -27,7 +27,7 @@ export function PhoneDeck({ features }: { features: DeckFeature[] }) {
     setS(0);
   };
   return (
-    <div className="grid gap-8 rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] p-5 md:p-8 lg:grid-cols-[15rem_auto_1fr] lg:gap-10">
+    <div className="grid gap-8 rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)] p-5 md:p-8 lg:grid-cols-[15rem_auto_1fr] lg:gap-10">
       <ol className="flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
         {features.map((x, k) => (
           <li key={x.name} className="shrink-0">

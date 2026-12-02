@@ -29,7 +29,7 @@ const BUILDS = {
   },
 } as const;
 
-export function ReleaseProto({ build, width = 280 }: { build: keyof typeof BUILDS; width?: number }) {
+export function ReleaseProto({ build, width = 280 }: { build: keyof typeof BUILDS; width?: number | string }) {
   const [run, setRun] = useState(0);
   const b = BUILDS[build];
   return (
@@ -38,9 +38,15 @@ export function ReleaseProto({ build, width = 280 }: { build: keyof typeof BUILD
         <iframe key={run} src={b.src} title={b.title} loading="eager" className="absolute inset-0 h-full w-full border-0 bg-transparent" />
       </WlPhone>
       <figcaption className="mt-5 max-w-[17rem] text-center text-[13px] leading-snug text-muted">{b.caption}</figcaption>
-      <button type="button" onClick={() => setRun((n) => n + 1)} className="mt-2 text-[13px] font-medium underline underline-offset-4">
-        Start again
-      </button>
+      <div className="mt-3 flex items-center gap-5 text-[13px] font-medium">
+        <button type="button" onClick={() => setRun((n) => n + 1)} className="underline underline-offset-4">
+          Start again
+        </button>
+        {/* the same prototype on its own page, at full size */}
+        <a href={b.src.replace("?embed", "")} target="_blank" rel="noopener" className="underline underline-offset-4" style={{ color: "#5B2EBD" }}>
+          Open in a new tab ↗
+        </a>
+      </div>
     </figure>
   );
 }

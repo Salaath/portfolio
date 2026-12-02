@@ -94,7 +94,7 @@ export function ChartDirections() {
   const [i, setI] = useState(2);
   const d = DIRS[i];
   return (
-    <div className="rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] p-6 md:p-10">
+    <div className="rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)] p-6 md:p-10">
       <div role="tablist" className="flex flex-wrap gap-2">
         {DIRS.map((x, k) => (
           <button

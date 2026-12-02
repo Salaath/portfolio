@@ -5,10 +5,10 @@ import { useEffect, useRef, useState } from "react";
 // Why the table had to move to its own page. Counts the extra column values the
 // app would request: inline, every landing on My lists refetches them; on demand,
 // only opening Table view does. Illustration of the trade-off, not production data.
-// Drawn as two grainy, shaded half-discs on one baseline, their areas to scale with each other,
+// Drawn as two grainy glass half-orbs on one baseline, their areas to scale with each other,
 // each called out with a thin leader line.
 
-const INLINE = "#EE6A3C";
+const INLINE = "#A66BD3"; // soft violet, the page's orb palette
 const DEMAND = "#5B2EBD";
 const INK = "#2A1B3D";
 const fmt = (n: number) => Math.round(n).toLocaleString("en-IN");
@@ -55,8 +55,8 @@ function useTween(targets: number[], ms = 520) {
 
 const X0 = 20, REF = 3000;
 // two drawing sizes so the callout text stays readable on a phone
-const WIDE = { W: 760, BASE: 380, RMAX: 176, LEN: 236, num: 46, lab: 12, ls: 1.2 };
-const NARROW = { W: 400, BASE: 160, RMAX: 150, LEN: 0, num: 0, lab: 0, ls: 0 }; // shapes only; numbers sit below as text
+const WIDE = { W: 760, BASE: 320, RMAX: 128, LEN: 236, num: 38, lab: 11, ls: 1.2 };
+const NARROW = { W: 400, BASE: 130, RMAX: 110, LEN: 0, num: 0, lab: 0, ls: 0 }; // shapes only; numbers sit below as text
 type Geo = typeof WIDE;
 
 // leader runs up from the dot, turns and becomes the underline the number sits on;
@@ -103,7 +103,7 @@ export function CostSim() {
   const ratio = demand ? inline / demand : null;
 
   return (
-    <div className="grid gap-10 rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] p-6 md:p-10 lg:grid-cols-[17rem_1fr] lg:gap-14">
+    <div className="grid gap-10 border-t border-ink pt-8 lg:grid-cols-[17rem_1fr] lg:gap-14">
       <div className="grid content-start gap-7">
         <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted">One trader, one session</p>
         <Slider label="Stocks in the list" value={stocks} min={10} max={100} step={5} onChange={setStocks} hint="Lists of more than 50 were common." />
@@ -126,30 +126,11 @@ export function CostSim() {
         <svg viewBox={`0 0 ${W} ${BASE + 4}`} className="mt-4 w-full overflow-visible" role="img" aria-label={`Table loads with My lists: ${fmt(inline)} column values. Table opens on demand: ${fmt(demand)}.`}>
           <defs>
             <clipPath id="cs-up"><rect x="0" y="0" width={W} height={BASE} /></clipPath>
-            {/* the illustration shading: a pale highlight up left, the colour, a deeper shade low right */}
-            <radialGradient id="cs-g1" cx="0.3" cy="0.12" r="0.95"><stop offset="0" stopColor="#FFD9C2" /><stop offset="0.45" stopColor={INLINE} /><stop offset="1" stopColor="#C9373F" /></radialGradient>
-            <radialGradient id="cs-g2" cx="0.3" cy="0.12" r="0.95"><stop offset="0" stopColor="#9DB6F7" /><stop offset="0.45" stopColor="#7B55E8" /><stop offset="1" stopColor={DEMAND} /></radialGradient>
-            {/* chalky finish, like the illustrations: the edge breaks up into speckle
-                (spread evenly either side of the true edge, so areas stay comparable)
-                and light and dark grain runs through the body */}
-            <filter id="cs-grain" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="soft" />
-              <feColorMatrix in="soft" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0 1" result="col" />
-              <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="4" stitchTiles="stitch" result="n" />
-              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 -0.2" result="nz" />
-              <feComposite in="soft" in2="nz" operator="arithmetic" k2="1" k3="-1" result="diff" />
-              <feComponentTransfer in="diff" result="mask"><feFuncA type="linear" slope="40" intercept="0" /></feComponentTransfer>
-              <feComposite in="col" in2="mask" operator="in" result="body" />
-              <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -1.35" result="lite" />
-              <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.05  0 0 0 0 0.25  0 0 0 -1.5 0.5" result="dark" />
-              <feMerge result="specks"><feMergeNode in="lite" /><feMergeNode in="dark" /></feMerge>
-              <feComposite in="specks" in2="body" operator="in" result="inside" />
-              <feMerge><feMergeNode in="body" /><feMergeNode in="inside" /></feMerge>
-            </filter>
           </defs>
           <g clipPath="url(#cs-up)">
-            <circle cx={c1} cy={BASE} r={R1} fill="url(#cs-g1)" filter="url(#cs-grain)" />
-            {R2 > 0.5 && <circle cx={c2} cy={BASE} r={R2} fill="url(#cs-g2)" filter="url(#cs-grain)" />}
+            {/* the grainy glass orbs from the page background, the sphere filling ~78% of each image */}
+            <image href="/work/watchlist/ill/orb-b.webp" x={c1 - R1 / 0.78} y={BASE - R1 / 0.78} width={(2 * R1) / 0.78} height={(2 * R1) / 0.78} opacity="0.9" preserveAspectRatio="none" />
+            {R2 > 0.5 && <image href="/work/watchlist/ill/orb-a.webp" x={c2 - R2 / 0.78} y={BASE - R2 / 0.78} width={(2 * R2) / 0.78} height={(2 * R2) / 0.78} opacity="0.9" preserveAspectRatio="none" />}
           </g>
           <line x1="0" x2={W} y1={BASE + 0.5} y2={BASE + 0.5} stroke={INK} strokeOpacity="0.2" />
           {!narrow && <>

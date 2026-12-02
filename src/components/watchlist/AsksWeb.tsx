@@ -78,7 +78,7 @@ export function AsksWeb({ asks }: { asks: Ask[] }) {
   }, [asks]);
 
   return (
-    <div ref={box} className="relative h-[46rem] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] sm:h-[36rem]">
+    <div ref={box} className="relative h-[46rem] overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)] sm:h-[36rem]">
       {/* faint column guides, like a layout grid */}
       <div aria-hidden className="pointer-events-none absolute inset-0 grid grid-cols-4">
         {[0, 1, 2, 3].map((i) => <span key={i} className="border-r border-black/[0.04] last:border-r-0" />)}

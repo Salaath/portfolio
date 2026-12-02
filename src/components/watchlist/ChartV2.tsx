@@ -48,7 +48,7 @@ export function ChartV2({ labels = ["Version 1 · live", "Version 2 · with engi
   };
   useEffect(() => { setI(0); }, [run]);
   return (
-    <div className="grid gap-8 rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] p-5 md:p-8 lg:grid-cols-[17rem_1fr]">
+    <div className="grid gap-8 border-t border-ink pt-8 lg:grid-cols-[17rem_1fr]">
       {/* a ruled list: the open step turns to ink and a purple rule draws across its hairline */}
       <ol className="flex gap-6 overflow-x-auto pb-1 lg:flex-col lg:gap-0 lg:self-start lg:overflow-visible lg:pb-0">
         {CHANGES.map((x, k) => (

@@ -149,7 +149,7 @@ export function ChartModeDemo() {
 
   const shown = grid ? CARDS : CARDS.slice(0, 3);
   return (
-    <div className="grid gap-6 rounded-[1.5rem] bg-white p-5 shadow-[0_0_0_1px_rgba(42,27,61,0.05),0_30px_70px_-34px_rgba(42,27,61,0.35)] md:p-7 lg:grid-cols-[12.5rem_1fr] lg:gap-10">
+    <div className="grid gap-6 rounded-[1.5rem] bg-white p-5 shadow-[0_0_0_1px_rgba(42,27,61,0.07)] md:p-7 lg:grid-cols-[12.5rem_1fr] lg:gap-10">
       <div className="grid grid-cols-2 content-start gap-5 lg:grid-cols-1">
         <Ctl label="Layout">
           <div className={track} role="group" aria-label="Layout">

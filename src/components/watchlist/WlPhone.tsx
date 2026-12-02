@@ -5,7 +5,7 @@
 
 export const WL_IMG = "/work/watchlist";
 // bump when the screenshot files change, so browsers drop cached copies
-export const SHOT_V = "?v=8";
+export const SHOT_V = "?v=9";
 
 export function WlPhone({
   src,

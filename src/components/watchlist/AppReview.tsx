@@ -173,7 +173,7 @@ export function AppReview() {
   const ours = after ? AFTER : BEFORE;
 
   return (
-    <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)]">
+    <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)]">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 md:px-8">
         <p className="label">What each app’s watchlist could do</p>
         <button

@@ -113,7 +113,7 @@ export function TaskRace() {
   const cur = task === null ? null : TASKS[task];
 
   return (
-    <div className="rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] p-6 md:p-10">
+    <div className="rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)] p-6 md:p-10">
       <div className="grid gap-10 lg:grid-cols-[19rem_1fr]">
         <div>
           <p className="label">Pick a task</p>

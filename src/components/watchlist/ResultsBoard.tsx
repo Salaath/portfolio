@@ -15,7 +15,7 @@ export function ResultsBoard({ rows }: { rows: Result[] }) {
   const [open, setOpen] = useState<number | null>(null);
   const [ref, on] = useInView<HTMLDivElement>();
   return (
-    <div ref={ref} className="overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)]">
+    <div ref={ref} className="overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)]">
       <div className="hidden grid-cols-[1.6fr_1fr_7rem_6.5rem] gap-4 border-b border-line px-6 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted md:grid">
         <span>Metric</span>
         <span>Before → after</span>

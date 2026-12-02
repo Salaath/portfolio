@@ -76,7 +76,7 @@ export function PersonaTable() {
   const [style, setStyle] = useState<Style>("Intraday");
   const conf = style === "Old" ? null : COLS[style];
   return (
-    <div className="rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] p-5 md:p-8">
+    <div className="rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)] p-5 md:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="label">Read the same list as</p>
         <div role="tablist" className="flex flex-wrap gap-1 rounded-full bg-[#F3F3F1] p-1 text-sm">

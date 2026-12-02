@@ -21,7 +21,7 @@ export function SourceBars() {
   const [ref, on] = useInView<HTMLDivElement>();
   const [fo, setFo] = useState(true);
   return (
-    <div ref={ref} className="rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] p-6 md:p-8">
+    <div ref={ref} className="rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)] p-6 md:p-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <p className="label">Where stocks were added from</p>
         <div role="tablist" className="flex rounded-full bg-[#F3F3F1] p-1 text-sm">

@@ -32,7 +32,7 @@ export function AnalyzeHub() {
   const [open, setOpen] = useState(true);
   const list = FEATURES.slice(0, n);
   return (
-    <div className="grid gap-10 rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] p-6 md:grid-cols-2 md:p-10">
+    <div className="grid gap-10 rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)] p-6 md:grid-cols-2 md:p-10">
       <div>
         <div role="tablist" className="inline-flex flex-wrap rounded-[10px] bg-[#F4F2F7] p-1 text-sm">
           {([

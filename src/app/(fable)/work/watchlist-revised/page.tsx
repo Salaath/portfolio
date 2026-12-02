@@ -14,7 +14,6 @@ import { ChartModeDemo } from "@/components/watchlist/ChartModeDemo";
 import { ChartV2 } from "@/components/watchlist/ChartV2";
 import { CostSim } from "@/components/watchlist/CostSim";
 import { FabRule } from "@/components/watchlist/FabRule";
-import { FindingTiles } from "@/components/watchlist/FindingTiles";
 import { OldAnatomy } from "@/components/watchlist/OldAnatomy";
 import { LiveSpark } from "@/components/watchlist/LiveSpark";
 import { OptionSwitch, type Opt } from "@/components/watchlist/OptionSwitch";
@@ -22,6 +21,7 @@ import { ViewToggle } from "@/components/watchlist/ViewToggle";
 import { Accent, Drift, Glow, HeroOrbit, Loop, Orbit } from "@/components/watchlist/HeroOrbit";
 import { WlPhone } from "@/components/watchlist/WlPhone";
 import { ScrollVideo } from "@/components/watchlist/ScrollVideo";
+import { SignalTable } from "@/components/watchlist/SignalTable";
 
 // The Watchlist case study in the Fable template: same story, figures and components as
 // /work/watchlist-revised, with the template's hero, chapter heads and dock.
@@ -84,6 +84,35 @@ function PhoneRow({ items, cols }: { items: [string, string][]; cols: string }) 
   );
 }
 
+// The shipped release, running: the prototype leads, with the heading and a quiet
+// column of figures beside it (no boxes). The phone sizes to the screen height so it
+// never runs under the chapter dock.
+function AfterLaunch({ build, title, stats, note, children }: { build: "r1" | "r2" | "r3"; title: string; stats: readonly (readonly [string, string])[]; note: string; children?: React.ReactNode }) {
+  return (
+    <div className="mt-28">
+      <div className="grid items-center justify-center gap-12 lg:grid-cols-[auto_minmax(0,22rem)] lg:gap-20">
+        <div data-fade className="relative mx-auto w-fit">
+          <Orbit flip className="left-1/2 top-[45%] -translate-x-[78%] -translate-y-1/2" />
+          <div className="relative"><ReleaseProto build={build} width="min(330px, 86vw, calc((100svh - 190px) / 1.97))" /></div>
+        </div>
+        <div data-fade>
+          <h3 className="text-3xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-[2.5rem]">{title}</h3>
+          <dl className="mt-8 border-t border-ink">
+            {stats.map(([v, l]) => (
+              <div key={l} className="flex flex-col-reverse border-b border-line py-4">
+                <dt className="mt-1.5 text-sm leading-snug text-muted">{l}</dt>
+                <dd data-count className="text-3xl font-semibold leading-none tabular-nums tracking-[-0.04em]" style={{ color: PURPLE }}>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 font-mono text-[10.5px] uppercase leading-relaxed tracking-[0.12em] text-muted">{note}</p>
+        </div>
+      </div>
+      {children ? <div data-fade className="mx-auto mt-16 max-w-4xl">{children}</div> : null}
+    </div>
+  );
+}
+
 // A strip of absolute numbers for features with no before baseline.
 const HERO: [string, string, string, string][] = [
   ["+420.8%", "Orders from Watchlist rows", "2,34,492", "12,21,288"],
@@ -93,7 +122,6 @@ const HERO: [string, string, string, string][] = [
 
 const TEAM: [string, string][] = [
   ["Salaath", "Lead product designer"],
-  ["Gitika", "Product designer"],
   ["Jayesh", "Product manager"],
 ];
 
@@ -120,22 +148,20 @@ const ASKS = [
   { text: "Put the option chain next to my lists", topic: "Option chain" },
 ];
 
-// evidence → finding → so we…
-const INSIGHTS: [string, string, string][] = [
-  ["2.5% of new customers made a watchlist in their first 45 days and about half of first orders were under ₹500.", "People needed a faster start.", "Made creating and discovering lists easier."],
-  ["Over a million people opened the watchlist every month, yet only 0.18% of new customers placed a first order from it. Search managed 3%.", "People returned to check and act.", "Brought more useful information and actions into the list."],
-  ["Traders opened stock after stock to check one number: OI, a dividend, the day’s range.", "Different traders needed different information.", "Introduced configurable multicolumn layouts."],
-  ["Checking the charts of a 20-stock list took around 60 taps, one stock at a time.", "Traders compared stocks one at a time.", "Let them scan many stocks at once in Charts view."],
-  ["F&O traders and investors built and used lists differently. 23% of F&O traders’ adds came from the option chain.", "One watchlist had to support varied workflows.", "Kept organisation simple and made deeper analysis available on demand."],
+// From the interview deck's research slides: three patterns, then each signal as
+// what we saw, what it told us and what we did
+const PATTERNS = [
+  "New customers needed help getting started",
+  "Active traders needed faster ways to organise lists",
+  "Different trading styles needed different levels of information",
 ];
 
-// the number each finding leads with, taken from its evidence
-const STATS = [
-  { stat: "2.5%", statLabel: "of new customers made a watchlist in their first 45 days", rest: "About half of first orders were under ₹500." },
-  { stat: "0.18%", statLabel: "of new customers placed a first order from the watchlist", rest: "Over a million people opened it every month. Search managed 3%." },
-  { stat: "One", statLabel: "number per stock opened", rest: "Traders opened stock after stock to check OI, a dividend or the day’s range." },
-  { stat: "~60", statLabel: "taps to check the charts of a 20-stock list", rest: "One stock at a time." },
-  { stat: "23%", statLabel: "of F&O traders’ adds came from the option chain", rest: "F&O traders and investors built and used lists differently." },
+const SIGNALS = [
+  { stat: "2.5%", saw: "of new customers made a watchlist in their first 45 days. About half of first orders were under ₹500.", told: "People needed a faster start", did: "Made creating and discovering lists easier" },
+  { stat: "0.18%", saw: "of new customers placed a first order from it, though over a million opened it monthly. Search managed 3%.", told: "People came back to check and act", did: "Brought more useful information and actions into the list" },
+  { stat: "1", saw: "number checked per stock opened. Traders opened stock after stock for OI, a dividend or the day’s range.", told: "Different traders needed different information", did: "Introduced configurable multicolumn layouts" },
+  { stat: "~60", saw: "taps to check the charts of a 20-stock list, one stock at a time.", told: "Traders compared stocks one at a time", did: "Let them scan many stocks at once in Charts view" },
+  { stat: "23%", saw: "of F&O traders’ adds came from the option chain. F&O traders and investors built and used lists differently.", told: "One Watchlist had to support varied workflows", did: "Kept organising simple and put deeper analysis on demand" },
 ];
 
 const R1_METRICS: [string, string, string, string][] = [
@@ -255,8 +281,8 @@ export default function WatchlistRevised() {
       <section id="impact" className="mx-auto max-w-7xl px-4 pb-10 sm:px-10">
         <div>
           <div className="mt-6 grid gap-10 md:grid-cols-12">
-            <p data-fade className="text-xl leading-relaxed md:col-span-7">
-              After the June 2026 redesign, orders placed directly from Watchlist rows increased by 420.8%. New lists created grew from 29,166 to 6,23,631. I led the work from research through launch, rethinking how traders create and switch lists, discover what to track and analyse multiple stocks. We shipped the redesign in three releases between June and October 2026. A fourth iteration is now in development, based on feedback from traders using the new experience.
+            <p data-fade className="text-2xl font-medium leading-snug tracking-[-0.02em] md:col-span-7 md:text-[1.75rem]">
+              I led the Watchlist redesign from research to launch across three releases. Traders now place 5.2× more orders straight from their lists.
             </p>
             <dl data-fade className="grid grid-cols-2 content-start gap-x-6 gap-y-5 md:col-span-5">
               {SNAPSHOT.map(([k, v]) => (
@@ -297,11 +323,25 @@ export default function WatchlistRevised() {
         <Edge side="right" inset={SIX} top="-7rem" size={16} at={[0.3, 0.55]} />
         <Glow v="b" opacity={0.28} className="-left-48 top-40 size-[24rem] md:-left-72 md:size-[44rem]" />
         <Drift kind="orbit" className="-inset-x-24 top-0 h-48" />
-        <Chapter n="03" label="Research and findings" title="The research pointed to five jobs the Watchlist wasn’t supporting well.">
-          We looked at four months of Android Watchlist events, followed 1,19,080 new customers from sign-up to first order and spoke with 65 traders across six months of office sessions. The patterns were consistent: new customers needed help getting started, active traders needed faster ways to organise lists and different trading styles called for different levels of information.
-        </Chapter>
+        <Chapter n="03" label="Research and findings" title="The research pointed to five jobs the Watchlist wasn’t supporting well." />
 
-        <div className="mt-14 grid gap-10 md:grid-cols-12">
+        {/* the three patterns, lined up with the chapter title */}
+        <ol className="mt-12 grid gap-8 md:grid-cols-12">
+          {PATTERNS.map((t, i) => (
+            <li key={t} data-fade data-delay={String(i * 0.06)} className={`border-t border-line pt-4 md:col-span-3 ${i === 0 ? "md:col-start-4" : ""}`}>
+              <span className="font-mono text-xs" style={{ color: PURPLE }}>Pattern 0{i + 1}</span>
+              <p className="mt-2 text-lg font-semibold leading-snug tracking-[-0.02em]">{t}</p>
+            </li>
+          ))}
+        </ol>
+
+        {/* signal → what we saw → what it told us → what we did */}
+        <div className="relative mt-20">
+          <p className="mb-6 font-mono text-xs" style={{ color: PURPLE }}>What we saw, what it told us, what we did</p>
+          <SignalTable items={SIGNALS} />
+        </div>
+
+        <div className="mt-20 grid gap-10 md:grid-cols-12">
           <div data-fade className="md:col-span-5">
             <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Research inputs</p>
             <ul className="mt-4">
@@ -322,13 +362,6 @@ export default function WatchlistRevised() {
               <AsksWeb asks={ASKS} />
             </div>
           </div>
-        </div>
-
-        {/* evidence → finding → so we… */}
-        <div className="relative mt-20">
-          <Edge side="left" inset={SIX_IN} top="-9rem" size={30} at={[0.2, 0.45]} />
-          <Edge side="right" inset={SIX_IN} top="-5rem" size={24} at={[0.3, 0.6]} dur={60} />
-          <FindingTiles items={INSIGHTS.map(([, finding, so], i) => ({ finding, so, stat: STATS[i].stat, statLabel: STATS[i].statLabel, evidence: STATS[i].rest }))} />
         </div>
 
         <div data-fade className="mt-16">
@@ -363,23 +396,8 @@ export default function WatchlistRevised() {
           <PhoneRow items={R1_FINAL} cols="lg:grid-cols-5" />
         </div>
 
-        <div className="mt-20 grid items-center gap-12 lg:grid-cols-[auto_1fr]">
-          <div data-fade className="relative mx-auto">
-            <Orbit flip className="left-1/2 top-[45%] -translate-x-[78%] -translate-y-1/2" />
-            <div className="relative">
-            <R1Proto width={270} /></div>
-          </div>
-          <div data-fade>
-            <h3 className="mb-8 text-3xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-[2.75rem]">After launch in June 2026</h3>
-            <div className="grid grid-cols-3 gap-2 sm:gap-4">
-              {([["+420.8%", "row orders"], ["20×", "lists created"], ["+138%", "Watchlist tab opens"]] as const).map(([v, l]) => (
-                <div key={l} className="min-w-0 rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] p-3 sm:p-5">
-                  <b data-count className="block text-[1.4rem] font-semibold tabular-nums tracking-[-0.05em] sm:text-3xl md:text-5xl" style={{ color: PURPLE }}>{v}</b>
-                  <span className="mt-2 block text-sm text-muted">{l}</span>
-                </div>
-              ))}
-            </div>
-            <table className="mt-6 w-full border-collapse text-sm">
+        <AfterLaunch build="r1" title="After launch in June 2026" stats={[["+420.8%", "row orders"], ["20×", "lists created"], ["+138%", "Watchlist tab opens"]]} note="Event counts, before and after the June 2026 release">
+            <table className="w-full border-collapse text-sm">
               <thead>
                 <tr className="border-b border-ink font-mono text-[11px] uppercase tracking-[0.1em] text-muted">
                   <th className="py-2.5 text-left font-normal">Behaviour</th>
@@ -399,9 +417,7 @@ export default function WatchlistRevised() {
                 ))}
               </tbody>
             </table>
-            <p className="mt-3 text-xs text-muted">Event counts, before and after the June 2026 release.</p>
-          </div>
-        </div>
+        </AfterLaunch>
 
       </section>
 
@@ -431,40 +447,23 @@ export default function WatchlistRevised() {
             <Glow v="d" opacity={0.34} delay={-3} className="-right-24 top-1/3 size-[20rem] md:-right-52 md:size-[34rem]" />
             <CostSim />
           </div>
-          <div className="mt-20 grid gap-10 md:grid-cols-12">
-            <div data-fade className="md:col-span-5">
-              <p className="font-mono text-xs" style={{ color: PURPLE }}>Engineering’s suggestion</p>
-              <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em]">Table view on its own page, columns fetched on demand</h3>
-            </div>
-            <p data-fade className="text-[15px] leading-relaxed text-muted md:col-span-7 md:pt-7">We tried three ways in from My lists: an icon, a text link and a checkbox.</p>
-          </div>
-          <div data-fade className="mt-8">
-            <OptionSwitch title="Three ways to reach the table" options={AFTER_CALL} />
+          <div data-fade className="mt-20">
+            <OptionSwitch title="Three ways to reach the table" options={AFTER_CALL} intro={
+              <div className="max-w-2xl">
+                <p className="font-mono text-xs" style={{ color: PURPLE }}>Engineering’s suggestion</p>
+                <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em]">Table view on its own page, columns fetched on demand</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-muted">We tried three ways in from My lists: an icon, a text link and a checkbox.</p>
+              </div>
+            } />
           </div>
           <LiveRule release="Release 2 · What shipped" meta="August 2026" />
           <div className="mt-6">
             <PhoneRow items={MC_FINAL} cols="lg:grid-cols-4" />
           </div>
 
-          <div className="relative mt-20 grid items-center gap-12 lg:grid-cols-[auto_1fr]">
+          <div className="relative">
             <Edge side="right" inset={WIDE_IN} top="-6rem" size={16} at={[0.3, 0.6]} />
-            <div data-fade className="relative mx-auto">
-            <Orbit flip className="left-1/2 top-[45%] -translate-x-[78%] -translate-y-1/2" />
-            <div className="relative">
-              <ReleaseProto build="r2" width={270} /></div>
-            </div>
-            <div data-fade>
-              <h3 className="mb-8 text-3xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-[2.75rem]">After launch in August 2026</h3>
-              <dl className="border-t border-ink">
-                {([["36%", "of watchlist users open Table view"], ["6,32,446", "users on the multicolumn layout"], ["15.5+ min", "average time spent in the view"], ["89,426", "orders placed from the view"]] as const).map(([v, l]) => (
-                  <div key={l} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line py-6">
-                    <dd data-count className="text-5xl font-semibold leading-none tabular-nums tracking-[-0.05em] md:text-6xl">{v}</dd>
-                    <dt className="text-[15px] text-muted">{l}</dt>
-                  </div>
-                ))}
-              </dl>
-              <p className="pt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Multicolumn view · as of 11 November 2026 · no earlier version to compare</p>
-            </div>
+            <AfterLaunch build="r2" title="After launch in August 2026" stats={[["36%", "of watchlist users open Table view"], ["6,32,446", "users on the multicolumn layout"], ["15.5+ min", "average time spent in the view"], ["89,426", "orders placed from the view"]]} note="Multicolumn view · as of 11 November 2026 · no earlier version to compare" />
           </div>
         </div>
       </section>
@@ -475,17 +474,18 @@ export default function WatchlistRevised() {
         <Glow v="b" opacity={0.22} delay={-5} className="-left-48 bottom-40 size-[24rem] md:-left-80 md:size-[46rem]" />
         <Drift kind="steps" className="-inset-x-24 top-0 h-48" />
         <ChapterHead n="06" label="Release 3 · October 2026" title="Charts for the whole list, with one place for analysis tools.">
-            Traders told us they were opening stocks one at a time to compare charts. We introduced Charts view so they could scan multiple charts together. We also chose not to add another Chart icon to the floating bar. Table and Charts were both ways to analyse a list, so we brought them under one Analyze entry point.
+            Traders told us they were opening stocks one at a time to compare charts. We introduced Charts view so they could scan multiple charts together.
           </ChapterHead>
 
-        <div className="mt-14 grid gap-10 md:grid-cols-12">
-          <div data-fade className="md:col-span-5">
+        {/* one column, on the same left edge as the chapter text above */}
+        <div data-fade className="mt-14 grid md:grid-cols-12 md:gap-8">
+          <div className="max-w-2xl md:col-span-9 md:col-start-4">
             <p className="font-mono text-xs" style={{ color: PURPLE }}>The Analyze decision</p>
             <h3 className="mt-3 text-2xl font-semibold leading-tight tracking-[-0.03em]">No Chart icon in the bar. One Analyze button for both views.</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-muted">
+              A Chart icon would crowd the bar and every later feature would want one too. Table and Charts both analyse a list, so they share Analyze and future analysis tools join them there.
+            </p>
           </div>
-          <p data-fade className="text-[15px] leading-relaxed text-muted md:col-span-7">
-            A Chart icon would crowd the bar and every later feature would want one too. Table and Charts both analyse a list, so they share Analyze and future analysis tools join them there.
-          </p>
         </div>
         <div data-fade className="mt-10">
           <AnalyzeHub />
@@ -519,25 +519,7 @@ export default function WatchlistRevised() {
           </div>
         </div>
 
-        <div className="mt-20 grid items-center gap-12 lg:grid-cols-[auto_1fr]">
-          <div data-fade className="relative mx-auto">
-            <Orbit flip className="left-1/2 top-[45%] -translate-x-[78%] -translate-y-1/2" />
-            <div className="relative">
-            <ReleaseProto build="r3" width={270} /></div>
-          </div>
-          <div data-fade>
-            <h3 className="mb-8 text-3xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-[2.75rem]">After launch in October 2026</h3>
-            <dl className="border-t border-ink">
-              {([["24.69%", "of watchlist users use Charts view daily"], ["96,864", "people opening Charts view every day"], ["43,872", "orders placed from Charts view since launch"]] as const).map(([v, l]) => (
-                <div key={l} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-line py-6">
-                  <dd data-count className="text-5xl font-semibold leading-none tabular-nums tracking-[-0.05em] md:text-6xl">{v}</dd>
-                  <dt className="text-[15px] text-muted">{l}</dt>
-                </div>
-              ))}
-            </dl>
-            <p className="pt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">Charts view · as of 11 November 2026 · no earlier version to compare</p>
-          </div>
-        </div>
+        <AfterLaunch build="r3" title="After launch in October 2026" stats={[["24.69%", "of watchlist users use Charts view daily"], ["96,864", "people opening Charts view every day"], ["43,872", "orders placed from Charts view since launch"]]} note="Charts view · as of 11 November 2026 · no earlier version to compare" />
       </section>
 
       {/* ---------- 07 version 4 ---------- */}
@@ -546,21 +528,22 @@ export default function WatchlistRevised() {
         <Edge side="left" inset={SIX} top="-3rem" size={18} at={[0.15, 0.4]} />
         <Drift kind="rings" className="-inset-x-24 top-0 h-48" />
         <Chapter n="07" label="Version 4 · In development" title="The next changes came from using the charts, not from adding more features.">
-          Feedback on Charts view was specific: key price levels were hard to read, charts needed more room in List view and range and candle interval were being treated as the same control. The next version addresses those issues with high/low markers, larger charts, separate controls and a default interval for each range. After launch, we’ll measure orders placed from Charts view and time spent on charts.
+          Feedback on Charts view was specific. After launch, we’ll measure orders placed from Charts view and time spent on charts.
         </Chapter>
-        <div className="mt-14 overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)]">
-          <div className="hidden grid-cols-[1fr_auto_1fr] gap-6 border-b border-line px-6 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted md:grid md:px-8">
-            <span>What traders told us</span>
-            <span />
-            <span>What version 4 changes</span>
-          </div>
-          {V4.map(([need, change]) => (
-            <div key={need} data-fade className="grid items-center gap-2 border-b border-line px-6 py-5 last:border-b-0 md:grid-cols-[1fr_auto_1fr] md:gap-6 md:px-8">
-              <span className="text-[15px] text-muted">{need}</span>
-              <span aria-hidden className="hidden text-muted md:block">→</span>
-              <span className="text-[15px] font-semibold">{change}</span>
+        {/* no box: a plain two-column list on the chapter text's left edge */}
+        <div className="mt-14 grid md:grid-cols-12 md:gap-8">
+          <div className="md:col-span-9 md:col-start-4">
+            <div className="hidden grid-cols-2 gap-8 border-b border-ink pb-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted md:grid">
+              <span>What traders told us</span>
+              <span>What version 4 changes</span>
             </div>
-          ))}
+            {V4.map(([need, change]) => (
+              <div key={need} data-fade className="grid gap-1 border-b border-line py-5 md:grid-cols-2 md:gap-8">
+                <span className="text-[15px] text-muted">{need}</span>
+                <span className="text-[15px] font-semibold"><span aria-hidden className="mr-2" style={{ color: PURPLE }}>→</span>{change}</span>
+              </div>
+            ))}
+          </div>
         </div>
         <div data-fade className="mt-8">
           <ChartV2 labels={["Release 3 · live", "Version 4 · in development"]} />

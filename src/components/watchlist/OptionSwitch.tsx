@@ -12,11 +12,11 @@ export type Opt = {
 };
 
 /** Design options from one round, side by side. Tabs switch option; phones show its screens. */
-export function OptionSwitch({ title, options, footer }: { title: string; options: Opt[]; footer?: React.ReactNode }) {
+export function OptionSwitch({ title, options, footer, intro }: { title: string; options: Opt[]; footer?: React.ReactNode; intro?: React.ReactNode }) {
   const [i, setI] = useState(0);
   const o = options[i];
   return (
-    <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)]">
+    <div className="overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)]">
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line px-5 py-4 md:px-8">
         <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">{title}</p>
         <div role="tablist" className="flex flex-wrap gap-1 rounded-[10px] bg-[#F4F2F7] p-1 text-sm">
@@ -33,6 +33,8 @@ export function OptionSwitch({ title, options, footer }: { title: string; option
           ))}
         </div>
       </div>
+      {/* the decision these options came from, read before switching between them */}
+      {intro ? <div className="border-b border-line px-5 py-6 md:px-8 md:py-8">{intro}</div> : null}
       <div key={i} className="grid gap-8 p-5 [animation:osIn_.45s_ease_both] md:p-8 lg:grid-cols-[1fr_17rem]">
         {/* the strip only scrolls on narrow screens; a scroller clips the phones' soft shadows, so its
             padding runs out to the card's edge and on wide screens it doesn't clip at all */}

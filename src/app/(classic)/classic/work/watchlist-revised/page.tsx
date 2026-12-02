@@ -106,7 +106,6 @@ const HERO: [string, string, string, string][] = [
 
 const TEAM: [string, string][] = [
   ["Salaath", "Lead product designer"],
-  ["Gitika", "Product designer"],
   ["Jayesh", "Product manager"],
 ];
 
@@ -417,7 +416,7 @@ export default function WatchlistRevised() {
             <h3 className="mb-8 text-3xl font-semibold leading-[1.05] tracking-[-0.04em] md:text-[2.75rem]">After launch in June 2026</h3>
             <div className="grid grid-cols-3 gap-2 sm:gap-4">
               {([["+420.8%", "row orders"], ["20×", "lists created"], ["+138%", "Watchlist tab opens"]] as const).map(([v, l]) => (
-                <div key={l} className="min-w-0 rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)] p-3 sm:p-5">
+                <div key={l} className="min-w-0 rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)] p-3 sm:p-5">
                   <b className="block text-[1.4rem] font-semibold tracking-[-0.05em] sm:text-3xl md:text-5xl" style={{ color: PURPLE }}>{v}</b>
                   <span className="mt-2 block text-sm text-muted">{l}</span>
                 </div>
@@ -608,7 +607,7 @@ export default function WatchlistRevised() {
         <Chapter n="07" label="Version 4 · In development" title="The next changes came from using the charts, not from adding more features.">
           Feedback on Charts view was specific: key price levels were hard to read, charts needed more room in List view and range and candle interval were being treated as the same control. The next version addresses those issues with high/low markers, larger charts, separate controls and a default interval for each range. After launch, we’ll measure orders placed from Charts view and time spent on charts.
         </Chapter>
-        <div className="mt-14 overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.04),0_24px_60px_-34px_rgba(42,27,61,0.32)]">
+        <div className="mt-14 overflow-hidden rounded-[1.5rem] bg-white shadow-[0_0_0_1px_rgba(42,27,61,0.07)]">
           <div className="hidden grid-cols-[1fr_auto_1fr] gap-6 border-b border-line px-6 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-muted md:grid md:px-8">
             <span>What traders told us</span>
             <span />
