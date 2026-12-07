@@ -256,7 +256,7 @@ export default function AccountOpening() {
               ["Role", "Lead product designer"],
               ["Timeline", "April – May 2026 · 45 days"],
               ["Released", "October 2026"],
-              ["Team", "Salaath Shaikh — Lead Product Designer\nSydney — Product Manager\nEngineering — Cross-functional team"],
+              ["Team", "Salaath Shaikh — Lead Product Designer\nSathvik — Product Designer\nSydney — Product Manager\nEngineering — Cross-functional team"],
             ].map(([k, v], i) => (
               <div key={k} className={`relative py-4 ${k === "Team" ? "col-span-full" : ""}`}>
                 <span data-grow data-load data-delay={(0.9 + i * 0.08).toFixed(2)} className="absolute inset-x-0 top-0 h-px bg-ink/20" />
