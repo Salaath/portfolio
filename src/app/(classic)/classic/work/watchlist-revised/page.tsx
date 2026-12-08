@@ -106,7 +106,6 @@ const HERO: [string, string, string, string][] = [
 
 const TEAM: [string, string][] = [
   ["Salaath", "Lead product designer"],
-  ["Gitika", "Product designer"],
   ["Jayesh", "Product manager"],
 ];
 
